@@ -1,6 +1,7 @@
-"""Tests: sourcing, multiple recomputation, Excel-vs-Python parity, share reconciliation.
+"""Tests: sourcing, multiple recomputation, Excel-vs-Python parity, share reconciliation,
+committed outputs in sync with the data, and the one-page tearsheet.
 
-Run:  python -m pytest -q
+Run:  python -m pytest -q   (after build_tearsheet.py for the tearsheet test)
 The Excel parity tests need the workbook built (build_workbook.py) and recalculated
 in Excel (recalc.ps1); they fail if cached values are missing.
 """
@@ -249,3 +250,39 @@ def test_excel_has_no_hardcoded_outputs():
         s, c = ref.rsplit("!", 1)
         v = wb[s.strip("'")][c].value
         assert isinstance(v, str) and v.startswith("="), f"{key} at {ref} is not a formula"
+
+
+# ------------------------------------------------------------------ 5. committed outputs are in sync with the data
+def test_results_json_in_sync():
+    committed = json.loads((ROOT / "output" / "results.json").read_text(encoding="utf-8"))
+    fresh = json.loads(json.dumps(m.results(), default=str))
+    assert committed == fresh, "output/results.json is stale: run python src/ipo_case.py"
+
+
+def test_source_register_in_sync():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import make_sources
+    text, n_fig, n_docs, _ = make_sources.build()
+    committed = (ROOT / "docs" / "sources.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+    assert committed == text, "docs/sources.md is stale: run python scripts/make_sources.py"
+    rows = sum(1 for f in VALUE_COL for r in m.read(f) if r[VALUE_COL[f]].strip())
+    assert n_fig == rows and n_docs >= 20
+
+
+# ------------------------------------------------------------------ 6. tearsheet
+def test_tearsheet_is_one_page():
+    import pymupdf
+    pdf = ROOT / "output" / "Dhoot_IPO_Tearsheet.pdf"
+    assert pdf.exists(), "run build_tearsheet.py"
+    doc = pymupdf.open(pdf)
+    assert doc.page_count == 1
+    text = doc[0].get_text()
+    assert "ANALYST VIEW" in text and "not reported fact" in text, "analyst view must be labelled"
+
+
+def test_analyst_view_is_labelled_everywhere():
+    lo, hi = m.RECOMMENDED_BAND
+    for f in ("README.md", "docs/ipo_case.md"):
+        s = (ROOT / f).read_text(encoding="utf-8")
+        assert "analyst view" in s.lower(), f
+        assert f"{lo:.0f}" in s and f"{hi:.0f}" in s, f

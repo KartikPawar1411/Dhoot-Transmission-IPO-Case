@@ -262,5 +262,6 @@ def results() -> dict:
 if __name__ == "__main__":
     import json
     out = DATA.parent / "output" / "results.json"
-    out.write_text(json.dumps(results(), indent=1, default=str))
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(results(), indent=1, default=str), encoding="utf-8", newline="\n")
     print(f"wrote {out}")

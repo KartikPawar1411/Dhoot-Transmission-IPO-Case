@@ -23,7 +23,12 @@ async function applyTheme(file, theme) {
     xml = xml.replace(/(<a:minorFont>\s*<a:latin typeface=")[^"]*(")/, `$1${esc(theme.bodyFontFace)}$2`);
     zip.file(p, xml);
   }
-  fs.writeFileSync(file, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+  // Repack file entries only: folder entries in a .pptx can stop it opening through cloud services.
+  const out = new JSZip();
+  for (const [p, entry] of Object.entries(zip.files)) {
+    if (!entry.dir) out.file(p, await entry.async("nodebuffer"), { createFolders: false });
+  }
+  fs.writeFileSync(file, await out.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
 }
 
 module.exports = { applyTheme };

@@ -40,6 +40,7 @@ INR crore unless stated (1 crore = 10 million). Every reported figure is sourced
 3. `recalc.ps1` recalculates it in Excel.
 4. `tests/` checks sourcing, recomputation, share reconciliation and Excel-vs-Python parity.
 5. `build_deck.js` builds the deck from `output/results.json`.
+6. `build_tearsheet.py` builds the one-page tearsheet, and `scripts/make_sources.py` writes the [source register](sources.md). `build.ps1` runs every step.
 
 ## Key results
 
