@@ -215,10 +215,10 @@ pres.addSection({ title: "Demand" });
 // ================================================================= 6. Aftermarket
 pres.addSection({ title: "Aftermarket" });
 {
-  const pts = ["Listing day", "+30 days", "Latest (+87 days)"];
-  const lab = pts.map((p) => `${p.replace("Latest (+87 days)", "Latest, 12-Nov (+87d)")}`);
-  const s = content(`Dhoot is up ${pc(am["Latest (+87 days)"].DHOOTTRANS, 0)} on the issue price while Nifty Auto is down ${pc(-am["Latest (+87 days)"]["NIFTY AUTO"], 1)}`,
-    "Source: NSE end-of-day closes. Base: issue price ₹871 and index closes on 12-Aug-2026 (bid close). +90 days (16-Nov-2026) and +180 days (15-Feb-2027) have not elapsed.", "Aftermarket");
+  const pts = ["Listing day", "+30 days", "+90 days"];
+  const lab = ["Listing day (17-Aug)", "+30 days (16-Sep)", "+90 days (16-Nov)"];
+  const s = content(`At +90 days Dhoot is up ${pc(am["+90 days"].DHOOTTRANS, 0)} on the issue price while Nifty Auto is down ${pc(-am["+90 days"]["NIFTY AUTO"], 1)}`,
+    "Source: NSE end-of-day closes. Base: issue price ₹871 and index closes on 12-Aug-2026 (bid close). +90 days uses the 16-Nov-2026 close (15-Nov was a Sunday); +180 days (15-Feb-2027) has not elapsed.", "Aftermarket");
   s.addChart(pres.charts.BAR, [
     { name: "Dhoot Transmission", labels: lab, values: pts.map((p) => am[p].DHOOTTRANS) },
     { name: "Nifty 50", labels: lab, values: pts.map((p) => am[p]["NIFTY 50"]) },
@@ -231,10 +231,9 @@ pres.addSection({ title: "Aftermarket" });
   table(s, [
     ["Checkpoint", "Dhoot", "Excess vs Nifty 50", "Excess vs Nifty Auto"],
     ...pts.map((p) => [p, sgn(am[p].DHOOTTRANS), sgn(am[p]["excess_vs_NIFTY 50"]), sgn(am[p]["excess_vs_NIFTY AUTO"])]),
-    ["+90 days", "not elapsed", "–", "–"],
     ["+180 days", "not elapsed", "–", "–"],
   ], { x: 8.9, y: 1.5, w: 3.85, colW: [1.25, 0.8, 0.9, 0.9], rowH: 0.45, fontSize: 10 });
-  bullets(s, ["Most of the excess return came in the first month, while both indices fell.", `From +30 days to 12-Nov the stock moved only ${sgn((1 + am["Latest (+87 days)"].DHOOTTRANS) / (1 + am["+30 days"].DHOOTTRANS) - 1)}.`], 8.9, 4.65, 3.85, 1.9, 12, "aftermarket bullets");
+  bullets(s, ["Most of the excess return came in the first month, while both indices fell.", `From +30 to +90 days the stock moved only ${sgn((1 + am["+90 days"].DHOOTTRANS) / (1 + am["+30 days"].DHOOTTRANS) - 1)}.`], 8.9, 4.65, 3.85, 1.9, 12, "aftermarket bullets");
 }
 
 // ================================================================= 7. How I would have priced it
@@ -253,7 +252,7 @@ pres.addSection({ title: "My view" });
     ["Fundamental range (average)", my.low.price, my.high.price, STEEL],
     ["My recommended band", rb.low.price, rb.high.price, COPPER],
     ["Actual price band", t.price_band_low, t.price_band_high, SAND],
-    ["Traded: listing close → 12-Nov close", dm.listing_close, t.final_issue_price * (1 + am["Latest (+87 days)"].DHOOTTRANS), GREEN],
+    ["Traded: listing close → +90-day close", dm.listing_close, t.final_issue_price * (1 + am["+90 days"].DHOOTTRANS), GREEN],
   ];
   rows.forEach(([lab, a, b, col], i) => {
     const y = 2.0 + i * 0.62;
@@ -294,7 +293,7 @@ pres.addSection({ title: "Notes" });
     ]],
     ["Needs manual entry", [
       "Day 1 and Day 2 subscription by category (NSE shows the final book only).",
-      "+90-day (16-Nov-2026) and +180-day (15-Feb-2027) closes: not yet elapsed.",
+      "+180-day (15-Feb-2027) closes: not yet elapsed.",
       "Sona BLW FY26 profit attributable to owners (results PDF).",
     ]],
   ];

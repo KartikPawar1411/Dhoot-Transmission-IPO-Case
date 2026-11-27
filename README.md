@@ -1,7 +1,7 @@
 # Dhoot Transmission IPO | ECM case study
 
 [![tests](https://github.com/KartikPawar1411/Dhoot-Transmission-IPO-Case/actions/workflows/tests.yml/badge.svg)](https://github.com/KartikPawar1411/Dhoot-Transmission-IPO-Case/actions/workflows/tests.yml)
-![sources](https://img.shields.io/badge/sourced_figures-290_from_22_SEBI%2FNSE_documents-22313F)
+![sources](https://img.shields.io/badge/sourced_figures-293_from_22_SEBI%2FNSE_documents-22313F)
 ![view](https://img.shields.io/badge/analyst_view-%E2%82%B9860--910%2C_priced_at_%E2%82%B9910-B8642E)
 
 **How Dhoot Transmission's ₹3,067 crore IPO (NSE/BSE: DHOOTTRANS, listed 17 August 2026) was priced, sized and received, reconstructed from the RHP, the Prospectus and NSE data, with my own view of where it should have priced.**
@@ -10,7 +10,7 @@
 - It was valued at **44.9x FY26 P/E** on post-issue shares and **22.8x EV/EBITDA**.
 - That is a **16% and 21% discount** to the medians of the four RHP-listed peers (53.5x and 29.0x at 4-Aug-2026 closes).
 
-The book closed **74.2x subscribed** (QIBs 212.9x). The stock closed day one at ₹1,187.05 (+36.3%), leaving **₹1,113 cr on the table**. By 12 November it was up 86.8%, while Nifty Auto was down 3.9%.
+The book closed **74.2x subscribed** (QIBs 212.9x). The stock closed day one at ₹1,187.05 (+36.3%), leaving **₹1,113 cr on the table**. At +90 days (16 November) it was up 84.1%, while Nifty Auto was down 6.1%.
 
 [![Tearsheet](docs/img/tearsheet.png)](output/Dhoot_IPO_Tearsheet.pdf)
 <sub>One-page deal tearsheet. Click it for the PDF.</sub>
@@ -39,7 +39,7 @@ The book closed **74.2x subscribed** (QIBs 212.9x). The stock closed day one at 
 | Listing-day close / gain | ₹1,187.05 / **+36.3%** |
 | Money left on the table | **₹1,113 cr** (₹508 cr fresh issue, ₹605 cr OFS) |
 | Return at +30 days (Nifty 50 / Nifty Auto) | +82.7% (−5.0% / −8.4%) |
-| Return at 12-Nov-2026, +87 days (Nifty 50 / Nifty Auto) | +86.8% (+3.5% / −3.9%) |
+| Return at +90 days, 16-Nov-2026 (Nifty 50 / Nifty Auto) | +84.1% (+3.5% / −6.1%) |
 | **Analyst view (my judgement)** | **₹860–910 band, priced at ₹910** |
 
 ## What the numbers show
@@ -49,7 +49,7 @@ These follow mechanically from the filings and NSE data.
 1. **The RHP's 35.7x P/E understates the multiple by about 9 turns.** The RHP divides ₹871 by FY26 diluted EPS on 162.6m weighted-average shares. An investor buys into 204.5m post-issue shares: on that count, P/E is **44.9x**.
 2. **It priced cheap to the RHP's own peers, but not to the closest one.** Dhoot sat at a 21% discount to the peer-median EV/EBITDA (29.0x). Against Motherson Sumi Wiring, the closest pure-play, it was at 22.8x vs 25.0x. Without Sona BLW, the outlier, the discount narrows to 10%.
 3. **Institutions drove the book.** QIBs bid 212.9x their portion and large NIIs 58.1x; retail bid only 8.1x. Anchors, by contrast, were only 1.01x covered at ₹871.
-4. **Most of the aftermarket gain came in the first month.** The stock was +82.7% by 16 September, against falling indices, and moved only 2.3% more by 12 November.
+4. **Most of the aftermarket gain came in the first month.** The stock was +82.7% by 16 September, against falling indices, and moved only 0.8% more by +90 days (16 November).
 
 ![Valuation vs peers](docs/img/valuation-vs-peers.png)
 
@@ -76,7 +76,7 @@ These follow mechanically from the filings and NSE data.
 
 ## Built to be checked
 
-- **Primary sources only:** 290 figures from 22 documents, namely the RHP (SEBI), the Prospectus, the price band advertisement, the anchor allocation report, the basis-of-allotment notice, the NSE bid book, NSE closes, and the peers' FY26 XBRL results and shareholding patterns. Every row in `data/*.csv` carries its URL, page and date. Anything that can't be verified stays blank, with a flag saying why.
+- **Primary sources only:** 293 figures from 22 documents, namely the RHP (SEBI), the Prospectus, the price band advertisement, the anchor allocation report, the basis-of-allotment notice, the NSE bid book, NSE closes, and the peers' FY26 XBRL results and shareholding patterns. Every row in `data/*.csv` carries its URL, page and date. Anything that can't be verified stays blank, with a flag saying why.
 - **No hard-coded outputs:** every number in the workbook is a formula on the sourced inputs. The tests confirm that the Excel results match an independent Python calculation to 1e-9, cell by cell.
 - **26 tests on every push** (GitHub Actions). They check that:
   - every row is sourced, and the sources are SEBI, NSE or BSE only;
@@ -93,7 +93,7 @@ These follow mechanically from the filings and NSE data.
 
 - **Facts plus one labelled view.** Everything is reported or computed from primary sources, except the analyst view, which is marked as mine wherever it appears.
 - **Trailing multiples only.** No forecasts are used, and none are in the primary sources.
-- **Still to come.** Day 1 and Day 2 subscription are not published by NSE any more and are flagged for manual entry. The +90-day and +180-day aftermarket checkpoints had not elapsed at the data date and are flagged as blank.
+- **Still to come.** Day 1 and Day 2 subscription are not published by NSE any more and are flagged for manual entry. The +180-day aftermarket checkpoint (15 Feb 2027) has not elapsed and is flagged as blank.
 
 ## Rebuild
 

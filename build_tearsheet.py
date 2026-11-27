@@ -34,7 +34,7 @@ t, fin, vc, v = R["terms"], R["financials"], R["valuation"], R["valuation"]["fin
 pm, ps, pr, pd, dm, am, mr = R["peers"], R["peer_summary"], R["premium"], R["proceeds"], R["demand"], R["aftermarket"], R["my_range"]
 rb = mr["recommended_band"]
 PEERS = {"MSUMI": "Motherson Wiring", "MINDACORP": "Minda Corp", "UNOMINDA": "Uno Minda", "SONACOMS": "Sona BLW"}
-LATEST = "Latest (+87 days)"
+LATEST = "+90 days"
 
 
 def cr(x, d=0):
@@ -139,7 +139,7 @@ def ev_ebitda_chart(width, height=1.18 * inch):
 
 
 def aftermarket_chart(width, height=1.45 * inch):
-    cps = [("Listing day", "Listing day"), ("+30 days", "+30 days"), (LATEST, f"{dd(am[LATEST]['date'])} (+87d)")]
+    cps = [("Listing day", "Listing day"), ("+30 days", "+30 days"), (LATEST, f"+90 days ({dd(am[LATEST]['date'])})")]
     series = [("DHOOTTRANS", "Dhoot", COPPER), ("NIFTY 50", "Nifty 50", SLATE), ("NIFTY AUTO", "Nifty Auto", STEEL)]
     vals = [[am[k][s] * 100 for k, _ in cps] for s, _, _ in series]
     lo = min(min(r) for r in vals)
@@ -333,10 +333,10 @@ def col3():
     out += [Spacer(1, 4), aftermarket_chart(COLW)]
     rows = [["Checkpoint", "Dhoot", "Nifty 50", "Nifty Auto"]]
     for k, lab in (("Listing day", f"Listing ({dd(am['Listing day']['date'])})"), ("+30 days", f"+30d ({dd(am['+30 days']['date'])})"),
-                   (LATEST, f"Latest ({dd(am[LATEST]['date'])}, +87d)")):
+                   ("+90 days", f"+90d ({dd(am['+90 days']['date'])})")):
         rows.append([lab, pc(am[k]["DHOOTTRANS"]), pc(am[k]["NIFTY 50"]), pc(am[k]["NIFTY AUTO"])])
     tgt = {r["label"]: r["target_date"] for r in m.read("post_listing.csv")}
-    rows.append(["+90d / +180d", f"Not elapsed at the data date (targets {dt(tgt['+90 days'])}, {dt(tgt['+180 days'])})", "", ""])
+    rows.append(["+180d", f"Not elapsed at the data date (target {dt(tgt['+180 days'])})", "", ""])
     w0 = 1.2 * inch
     out += [grid(rows, [w0] + [(COLW - w0) / 3] * 3, extra=[("SPAN", (1, -1), (3, -1))])]
     return out

@@ -374,7 +374,14 @@
    "excess_vs_NIFTY 50": 0.8763801568367835,
    "excess_vs_NIFTY AUTO": 0.9106201329505458
   },
-  "+90 days": null,
+  "+90 days": {
+   "date": "2026-11-16",
+   "DHOOTTRANS": 0.8413318025258323,
+   "NIFTY 50": 0.03499557005150189,
+   "NIFTY AUTO": -0.061056327595396254,
+   "excess_vs_NIFTY 50": 0.8063362324743304,
+   "excess_vs_NIFTY AUTO": 0.9023881301212285
+  },
   "+180 days": null,
   "Latest (+87 days)": {
    "date": "2026-11-12",

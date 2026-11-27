@@ -58,7 +58,7 @@ INR crore unless stated (1 crore = 10 million). Every reported figure is sourced
 | Listing-day close | ₹1,187.05 (+36.3%) |
 | Money left on the table | ₹1,113 cr (₹508 cr fresh issue, ₹605 cr OFS) |
 | Return to +30 days (16 Sep) | +82.7% vs Nifty 50 −5.0% and Nifty Auto −8.4% |
-| Return to 12 Nov (+87 days, latest) | +86.8% vs Nifty 50 +3.5% and Nifty Auto −3.9% |
+| Return to +90 days (16 Nov) | +84.1% vs Nifty 50 +3.5% and Nifty Auto −6.1% |
 
 ## Peer selection
 
@@ -115,14 +115,13 @@ What argues against going higher:
 - **Dhoot's FY26 balance sheet holds ₹1,022.6 cr of undeployed Bain money** (BC Asia tranche 2, 20-Mar-2026; RHP p.459). That makes FY26 net debt negative and flatters P/B.
 - **Two subscription measures exist.** The exchange measure (74.2x) excludes anchors from the denominator. The registrar's before-rejection figure (52.94x) includes them. NSE's own-platform figure (50.0x) excludes BSE bids. The deck uses the consolidated exchange figure and shows the registrar's for reconciliation.
 - **Day 1 and Day 2 subscription are missing.** NSE now publishes only the final consolidated book, so these are marked "needs manual entry".
-- **+90-day and +180-day returns have not elapsed.** The +90-day checkpoint is 15 Nov 2026 (a Sunday, so use 16 Nov). The +180-day checkpoint is 13 Feb 2027 (a Saturday, so use 15 Feb).
+- **The +180-day return has not elapsed.** The checkpoint is 13 Feb 2027, a Saturday, so the 15 Feb close will be used. The +90-day checkpoint fell on Sunday 15 Nov 2026, so it uses the 16 Nov close.
 
 ## Needs manual entry
 
 | Item | Where to get it |
 |---|---|
 | Day 1 (10 Aug) and Day 2 (11 Aug) subscription by category | Exchange day-end bid notices (BSE "Cumulative Demand" or NSE bid details, dated) |
-| +90-day close: Dhoot, Nifty 50, Nifty Auto (16 Nov 2026) | NSE historical data, after the date |
 | +180-day close: Dhoot, Nifty 50, Nifty Auto (15 Feb 2027) | NSE historical data, after the date |
 | Sona BLW FY26 profit attributable to owners | Sona BLW Q4 FY26 results PDF (NSE, 30 Apr 2026). Not used in any calculation |
 
@@ -158,16 +157,15 @@ With Sona, the peer medians are 29.0x EV/EBITDA and 53.5x P/E. Without it, they 
 
 The closest pure-play is Motherson Sumi Wiring, at 25.0x and 42.3x. On that comparison ₹871 was a full price, not a cheap one. That is why my band stops at ₹910.
 
-**5. The stock is up 87% while Nifty Auto is down 4%. Does that prove the IPO was underpriced?**
+**5. At +90 days the stock is up 84% while Nifty Auto is down 6%. Does that prove the IPO was underpriced?**
 
 It proves demand exceeded supply at ₹871. It does not prove the fundamental value was wrong.
 
-Most of the gain came in the first month: +82.7% by 16 September, against a falling market (Nifty 50 −5.0%, Nifty Auto −8.4%). Since then the stock has moved only 2.3%. That pattern looks like a one-off repricing of a small float to meet post-listing demand, not a continuous re-rating.
+Most of the gain came in the first month: +82.7% by 16 September, against a falling market (Nifty 50 −5.0%, Nifty Auto −8.4%). From there to +90 days (16 November) it moved only 0.8%. That pattern looks like a one-off repricing of a small float to meet post-listing demand, not a continuous re-rating.
 
 The real tests come later:
 
-- The +90 and +180-day checkpoints.
-- The end of the anchor lock-ins.
+- The +180-day checkpoint (February 2027).
 - The first post-IPO results, which will show whether FY26's margin decline (15.7%) has stopped.
 
 None of these has happened yet.
