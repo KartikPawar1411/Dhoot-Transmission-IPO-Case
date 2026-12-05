@@ -14,9 +14,9 @@ const THEME = {
   headFontFace: "Cambria",
   bodyFontFace: "Calibri",
   colors: {
-    dk1: "1E2730", lt1: "FFFFFF", dk2: "22313F", lt2: "EEF1F4",
-    accent1: "B8642E", accent2: "7A8B99", accent3: "3D5A73", accent4: "D9A47E",
-    accent5: "4E7D5B", accent6: "A23B2A", hlink: "3D5A73", folHlink: "7A8B99",
+    dk1: "0A2540", lt1: "FFFFFF", dk2: "0A2540", lt2: "EEF2F7",
+    accent1: "1F5AA6", accent2: "5E6878", accent3: "0A2540", accent4: "A9C1E0",
+    accent5: "1F5AA6", accent6: "B42318", hlink: "1F5AA6", folHlink: "5E6878",
   },
 };
 const HEX = THEME.colors;
@@ -67,7 +67,7 @@ const quiet = () => ({
   ...chartText,
   catAxisLabelColor: HEX.dk1, valAxisLabelColor: SLATE, catAxisLabelFontSize: 11, valAxisLabelFontSize: 10,
   dataLabelFontSize: 11, dataLabelColor: HEX.dk1,
-  valGridLine: { color: "D9DEE3", size: 0.5 }, catGridLine: { style: "none" },
+  valGridLine: { color: "D0D7E1", size: 0.5 }, catGridLine: { style: "none" },
   showTitle: true, titleFontSize: 13, titleColor: HEX.dk2,
 });
 
@@ -93,7 +93,7 @@ function bullets(s, items, x, y, w, h, size = 14, name = "bullets") {
 function table(s, rows, opt) {
   const hdr = (txt) => ({ text: txt, options: { bold: true, color: C.background1, fill: { color: C.text2 }, fontSize: 12 } });
   const data = rows.map((r, i) => (i === 0 ? r.map(hdr) : r.map((c) => (typeof c === "object" ? c : { text: String(c) }))));
-  s.addTable(data, { fontSize: 12, color: C.text1, border: { type: "solid", pt: 0.5, color: "D9DEE3" }, fill: { color: C.background1 }, valign: "middle", margin: 0.05, ...opt });
+  s.addTable(data, { fontSize: 12, color: C.text1, border: { type: "solid", pt: 0.5, color: "D0D7E1" }, fill: { color: C.background1 }, valign: "middle", margin: 0.05, ...opt });
 }
 
 // ================================================================= 1. Cover

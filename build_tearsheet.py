@@ -25,10 +25,10 @@ import ipo_case as m  # noqa: E402
 R = json.loads((ROOT / "output" / "results.json").read_text(encoding="utf-8"))
 OUT = ROOT / "output" / "Dhoot_IPO_Tearsheet.pdf"
 
-# Deck palette (build_deck.js THEME): copper, slate, steel, sand, green, red.
+# Deck palette (build_deck.js THEME): blue, grey, steel, light blue, blue, red.
 NAVY, COPPER, SLATE, STEEL, SAND, GREEN, RED, LIGHT = (colors.HexColor(h) for h in (
-    "#22313F", "#B8642E", "#7A8B99", "#3D5A73", "#D9A47E", "#4E7D5B", "#A23B2A", "#EEF1F4"))
-INK, GREY, RULE = colors.HexColor("#1E2730"), colors.HexColor("#5A6578"), colors.HexColor("#D9DEE3")
+    "#0A2540", "#1F5AA6", "#5E6878", "#7F9CC2", "#A9C1E0", "#1F5AA6", "#B42318", "#EEF2F7"))
+INK, GREY, RULE = colors.HexColor("#0A2540"), colors.HexColor("#5E6878"), colors.HexColor("#D0D7E1")
 
 t, fin, vc, v = R["terms"], R["financials"], R["valuation"], R["valuation"]["final_price"]
 pm, ps, pr, pd, dm, am, mr = R["peers"], R["peer_summary"], R["premium"], R["proceeds"], R["demand"], R["aftermarket"], R["my_range"]
@@ -94,7 +94,7 @@ def bar_h(labels, values, fills, text, width, height, fmt="%.1fx", left=92):
     c.categoryAxis.categoryNames = labels
     c.categoryAxis.labels.fontName, c.categoryAxis.labels.fontSize = "Helvetica", 6.6
     c.categoryAxis.reverseDirection = 1
-    c.categoryAxis.strokeColor = colors.HexColor("#BFC6D0")
+    c.categoryAxis.strokeColor = colors.HexColor("#C3CCD8")
     c.valueAxis.visible = 0
     c.valueAxis.valueMin, c.valueAxis.valueMax = 0, max(values) * 1.12
     c.barLabelFormat, c.barLabels.fontSize, c.barLabels.fontName = fmt, 6.6, "Helvetica"
@@ -164,7 +164,7 @@ def aftermarket_chart(width, height=1.45 * inch):
         c.bars[i].fillColor = f
     d.add(c)
     y0 = c.y + c.height * (0 - c.valueAxis.valueMin) / (c.valueAxis.valueMax - c.valueAxis.valueMin)
-    d.add(Line(c.x, y0, c.x + c.width, y0, strokeColor=colors.HexColor("#BFC6D0"), strokeWidth=0.5))
+    d.add(Line(c.x, y0, c.x + c.width, y0, strokeColor=colors.HexColor("#C3CCD8"), strokeWidth=0.5))
     title(d, "Return from INR 871 issue price vs indices (from 12-Aug closes)", height)
     x = 0
     for _, lab, f in series:
@@ -185,7 +185,7 @@ def financials_chart(width, height=1.5 * inch):
     c.categoryAxis.categoryNames = [f"{y[:2]}{y[-2:]}: margin {pp(ebitda[y] / rev[y])}" for y in fys]
     c.categoryAxis.labels.fontName, c.categoryAxis.labels.fontSize = "Helvetica", 6.4
     c.categoryAxis.labels.dy = -2
-    c.categoryAxis.strokeColor = colors.HexColor("#BFC6D0")
+    c.categoryAxis.strokeColor = colors.HexColor("#C3CCD8")
     c.valueAxis.visible = 0
     c.valueAxis.valueMin, c.valueAxis.valueMax = 0, max(vals[0]) * 1.15
     c.barLabelFormat, c.barLabels.fontSize, c.barLabels.fontName = "%.0f", 6.4, "Helvetica"
@@ -296,7 +296,7 @@ def col2():
 def analyst_box():
     lo, hi = rb["low"], rb["high"]
     body = [
-        Paragraph("ANALYST VIEW <font size=7 color='#5A6578'>the author's judgement, not reported fact</font>",
+        Paragraph("ANALYST VIEW <font size=7 color='#5E6878'>the author's judgement, not reported fact</font>",
                   ParagraphStyle("ah", parent=head, textColor=COPPER, spaceAfter=1)),
         Paragraph(f"<b>Recommended band {inr(lo['price'])}-{hi['price']:.0f}, priced at {inr(hi['price'])}.</b> "
                   f"Fundamental range {inr(mr['low']['price'])}-{mr['high']['price']:.0f}: peer-median EV/EBITDA and P/E less a "

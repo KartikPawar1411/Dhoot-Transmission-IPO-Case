@@ -1,8 +1,8 @@
 # Dhoot Transmission IPO | ECM case study
 
 [![tests](https://github.com/KartikPawar1411/Dhoot-Transmission-IPO-Case/actions/workflows/tests.yml/badge.svg)](https://github.com/KartikPawar1411/Dhoot-Transmission-IPO-Case/actions/workflows/tests.yml)
-![sources](https://img.shields.io/badge/sourced_figures-293_from_22_SEBI%2FNSE_documents-22313F)
-![view](https://img.shields.io/badge/analyst_view-%E2%82%B9860--910%2C_priced_at_%E2%82%B9910-B8642E)
+![sources](https://img.shields.io/badge/sourced_figures-293_from_22_SEBI%2FNSE_documents-0A2540)
+![view](https://img.shields.io/badge/analyst_view-%E2%82%B9860--910%2C_priced_at_%E2%82%B9910-1F5AA6)
 
 **How Dhoot Transmission's ₹3,067 crore IPO (NSE/BSE: DHOOTTRANS, listed 17 August 2026) was priced, sized and received, reconstructed from the RHP, the Prospectus and NSE data, with my own view of where it should have priced.**
 
@@ -22,6 +22,7 @@ The book closed **74.2x subscribed** (QIBs 212.9x). The stock closed day one at 
 | [**Workbook**](output/Dhoot_IPO_Case.xlsx) | Terms, Financials, Peers, Valuation, Proceeds & Dilution, Demand, Aftermarket, Checks. Every output is a live formula |
 | [**Write-up**](docs/ipo_case.md) | Method, definitions, peer selection, my price range, limitations, five interview questions with answers |
 | [**Source register**](docs/sources.md) | Every primary document and the figures it supports; generated from the data |
+| [**Presentation design**](design/) | An 11-slide web deck, a deal one-pager and a dashboard concept, all read from output/results.json |
 
 ## The deal in 30 seconds
 
@@ -95,6 +96,20 @@ These follow mechanically from the filings and NSE data.
 - **Trailing multiples only.** No forecasts are used, and none are in the primary sources.
 - **Still to come.** Day 1 and Day 2 subscription are not published by NSE any more and are flagged for manual entry. The +180-day aftermarket checkpoint (15 Feb 2027) has not elapsed and is flagged as blank.
 
+## Presentation design
+
+`design/` adds a presentation layer in the same navy and blue palette as the deck, tearsheet and workbook.
+`python design/build_design.py` regenerates all of it from `output/results.json`:
+
+- `design/slides/project/`: an 11-slide web deck (one HTML file per slide plus a shared `deck.css`)
+- `design/canvas/project/`: a deal one-pager (`Main.dc.html`) and a dashboard concept for the case (`Dashboard.dc.html`)
+
+As everywhere else in the case, the analyst view is labelled as judgement; everything else is reported or computed.
+
+| One-pager | Deck |
+|---|---|
+| ![Deal one-pager](design/preview/one_pager.png) | ![Deck slides](design/preview/deck_slides_1.png) |
+
 ## Rebuild
 
 ```powershell
@@ -107,7 +122,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 1. Compute the results from the CSVs (`src/ipo_case.py`).
 2. Build the workbook and recalculate it in desktop Excel.
-3. Build the deck (`pptxgenjs`) and the tearsheet (`reportlab`).
+3. Build the deck (`pptxgenjs`), the tearsheet (`reportlab`) and the web design layer (`design/build_design.py`).
 4. Regenerate the source register.
 5. Export the README images.
 6. Run the tests.
@@ -121,4 +136,5 @@ tests/       test_ipo_case.py
 docs/        ipo_case.md (write-up), sources.md (register), img/ (README images)
 scripts/     apply_theme.js, make_sources.py, export_images.ps1
 output/      workbook, deck, tearsheet, results.json, cell_map.json
+design/      build_design.py, slides/ (web deck), canvas/ (one-pager, dashboard concept), preview/
 ```

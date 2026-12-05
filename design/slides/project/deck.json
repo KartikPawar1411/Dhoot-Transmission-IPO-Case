@@ -1,0 +1,54 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T12:12:15Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Dhoot Transmission IPO - ECM case study",
+ "order": [
+  "cover",
+  "summary",
+  "valuation",
+  "peer",
+  "peers",
+  "financials",
+  "proceeds",
+  "demand",
+  "aftermarket",
+  "view",
+  "method"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "The deal",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Valuation",
+   "start": "valuation"
+  },
+  "s3": {
+   "description": "Proceeds and demand",
+   "start": "proceeds"
+  },
+  "s4": {
+   "description": "Aftermarket and view",
+   "start": "aftermarket"
+  }
+ },
+ "faces": {
+  "plex": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

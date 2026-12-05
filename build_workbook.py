@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import ipo_case as m  # noqa: E402
 
 OUT = ROOT / "output" / "Dhoot_IPO_Case.xlsx"
-NAVY = "1F3864"
+NAVY = "0A2540"
 BLUE = Font(name="Calibri", size=10, color="0000FF")
 BLACK = Font(name="Calibri", size=10)
 BOLD = Font(name="Calibri", size=10, bold=True)
